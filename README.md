@@ -15,3 +15,13 @@ Unzip `EnchantBypass` into `Interface\AddOns`. Restart the client once if it is 
 You still start the enchant (cast or drop the scroll). The addon clicks Yes on `REPLACE_TRADESKILL_ENCHANT` / `REPLACE_ENCHANT`.
 
 It does not confirm bind, destroy, or delete dialogs.
+
+## Package a release
+
+From the repository root, run this command after committing the release files.
+
+```sh
+git archive --format=zip --prefix=EnchantBypass/ -o EnchantBypass.zip HEAD -- EnchantBypass.lua EnchantBypass.toc README.md
+```
+
+Upload `EnchantBypass.zip` as the release asset. Git uses forward slashes inside the ZIP so macOS and Windows extract a single `EnchantBypass` folder with the Lua and TOC files directly inside it.
