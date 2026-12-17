@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Enchant Bypass
-## Notes: Auto-confirms the Replace Enchant popup. /epass to toggle.
+## Notes: Auto-confirms repeated enchants with matching descriptions. /epass to toggle.
 ## Author: Micheal
 ## Version: 1.0.0
 ## SavedVariables: EnchantBypassDB
