@@ -38,8 +38,12 @@ local function ForEachDialog(fn)
 	end
 end
 
-local function AcceptReplace(which)
+local function AcceptReplace(which, existing, replacement)
 	if not enabled then
+		return
+	end
+	-- Both the event and the popup hook supply the two enchant descriptions.
+	if type(existing) ~= "string" or not existing:find("%S") or existing ~= replacement then
 		return
 	end
 	ForEachDialog(function(dialog)
@@ -64,7 +68,7 @@ frame:RegisterEvent("ADDON_LOADED")
 if not C_EventUtils or C_EventUtils.IsEventValid("REPLACE_ENCHANT") then
 	frame:RegisterEvent("REPLACE_ENCHANT")
 end
-frame:SetScript("OnEvent", function(_, event, arg1)
+frame:SetScript("OnEvent", function(_, event, arg1, arg2)
 	if event == "ADDON_LOADED" then
 		if arg1 ~= ADDON then
 			return
@@ -75,14 +79,14 @@ frame:SetScript("OnEvent", function(_, event, arg1)
 			print("|cffff7f00EnchantBypass is active|r")
 		end
 	elseif event == "REPLACE_ENCHANT" then
-		AcceptReplace("REPLACE_ENCHANT")
+		AcceptReplace("REPLACE_ENCHANT", arg1, arg2)
 	end
 end)
 
 if hooksecurefunc and StaticPopup_Show then
-	hooksecurefunc("StaticPopup_Show", function(which)
+	hooksecurefunc("StaticPopup_Show", function(which, existing, replacement)
 		if which and POPUPS[which] then
-			AcceptReplace(which)
+			AcceptReplace(which, existing, replacement)
 		end
 	end)
 end
