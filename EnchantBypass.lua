@@ -47,10 +47,7 @@ local function AcceptReplace(which)
 			return
 		end
 		local w = DialogWhich(dialog)
-		if which and w and w ~= which then
-			return
-		end
-		if w and not POPUPS[w] then
+		if w ~= which or not POPUPS[w] then
 			return
 		end
 		if StaticPopup_OnClick then
